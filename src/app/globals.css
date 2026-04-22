@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Light mode (default) */
+:root {
+  --bg: #faf6ee;
+  --bg-card: #f0e8d8;
+  --muted: #8a7a65;
+  --border-color: #ddd3be;
+  --brand-color: #c4780a;
+  --foreground: #1a1410;
+}
+
+/* Dark mode */
+.dark {
+  --bg: #0a0906;
+  --bg-card: #131009;
+  --muted: #6a5f4a;
+  --border-color: #2d2820;
+  --brand-color: #f5a623;
+  --foreground: #e8dcc8;
+}
+
+@theme inline {
+  --color-brand: var(--brand-color);
+  --color-dark: var(--bg);
+  --color-dark-card: var(--bg-card);
+  --color-dark-muted: var(--muted);
+  --color-dark-border: var(--border-color);
+  --color-foreground: var(--foreground);
+  --font-mono: var(--font-jetbrains), 'Courier New', monospace;
+  --font-display: var(--font-bebas), 'Impact', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--foreground);
+  font-family: var(--font-jetbrains), 'Courier New', monospace;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(245, 166, 35, 0.22);
+  color: var(--brand-color);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--brand-color); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { opacity: 0.8; }
